@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MyGlucoPal Reminders</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3C1098", // Deep indigo from Epsy logo
+                        secondary: "#FF3399", // Magenta accent seen in Epsy UI
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#121212",
+                        "surface-light": "#F7F7F9",
+                        "surface-dark": "#1E1E24",
+                        "border-light": "#E5E7EB",
+                        "border-dark": "#333333",
+                        "text-light": "#1F2937",
+                        "text-dark": "#F3F4F6",
+                        "text-subtle-light": "#6B7280",
+                        "text-subtle-dark": "#9CA3AF"
+                    },
+                    fontFamily: {
+                        display: ["DM Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "16px",
+                        'xl': "24px",
+                        '2xl': "32px"
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(60, 16, 152, 0.05)',
+                        'float': '0 10px 40px -10px rgba(60, 16, 152, 0.2)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-display antialiased h-screen flex flex-col overflow-hidden relative selection:bg-primary selection:text-white">
+<div class="h-12 w-full flex-none bg-background-light dark:bg-background-dark z-20"></div>
+<header class="px-6 pb-4 pt-2 flex items-center justify-between bg-background-light dark:bg-background-dark z-10 sticky top-0">
+<div>
+<p class="text-sm font-bold text-text-subtle-light dark:text-text-subtle-dark tracking-wide uppercase">Today, Oct 24</p>
+<h1 class="text-3xl font-bold text-primary dark:text-white mt-1">Reminders</h1>
+</div>
+<button class="w-10 h-10 rounded-full bg-surface-light dark:bg-surface-dark flex items-center justify-center text-primary dark:text-white hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round">calendar_today</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto no-scrollbar px-6 pb-24 space-y-8">
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-text-light dark:text-text-dark">Missed</h2>
+</div>
+<div class="relative group">
+<div class="absolute -inset-0.5 bg-secondary rounded-2xl blur opacity-20 group-hover:opacity-30 transition duration-200"></div>
+<div class="relative p-5 bg-background-light dark:bg-surface-dark rounded-2xl border-2 border-secondary/20 shadow-soft flex flex-col gap-3">
+<div class="flex justify-between items-start">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary/10 flex items-center justify-center text-secondary">
+<span class="material-icons-round text-xl">priority_high</span>
+</div>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark text-lg">Lantus Insulin</h3>
+<p class="text-sm text-secondary font-medium">Scheduled for 8:00 AM</p>
+</div>
+</div>
+<button class="bg-secondary text-white px-4 py-2 rounded-xl text-sm font-bold shadow-lg shadow-secondary/30 active:scale-95 transition-transform">
+                            Log Now
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4">
+<h2 class="text-lg font-bold text-text-light dark:text-text-dark">Up Next</h2>
+</div>
+<div class="space-y-4">
+<div class="p-5 bg-background-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark shadow-soft flex items-center justify-between group active:scale-[0.99] transition-all duration-200">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-surface-light dark:bg-gray-800 text-primary dark:text-white font-bold border border-transparent group-hover:border-primary/20 transition-colors">
+<span class="text-xs uppercase opacity-60">PM</span>
+<span class="text-lg leading-none">1:30</span>
+</div>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark text-lg">Glucose Check</h3>
+<p class="text-sm text-text-subtle-light dark:text-text-subtle-dark">Post-Lunch</p>
+</div>
+</div>
+<button class="w-12 h-12 rounded-full border-2 border-surface-light dark:border-gray-700 hover:border-primary dark:hover:border-primary flex items-center justify-center text-gray-300 hover:text-primary dark:text-gray-600 dark:hover:text-primary transition-colors">
+<span class="material-icons-round text-2xl">check</span>
+</button>
+</div>
+<div class="p-5 bg-background-light dark:bg-surface-dark rounded-2xl border border-border-light dark:border-border-dark shadow-soft flex items-center justify-between group active:scale-[0.99] transition-all duration-200">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-surface-light dark:bg-gray-800 text-primary dark:text-white font-bold border border-transparent group-hover:border-primary/20 transition-colors">
+<span class="text-xs uppercase opacity-60">PM</span>
+<span class="text-lg leading-none">6:00</span>
+</div>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark text-lg">Metformin</h3>
+<p class="text-sm text-text-subtle-light dark:text-text-subtle-dark">500mg • With Dinner</p>
+</div>
+</div>
+<button class="w-12 h-12 rounded-full border-2 border-surface-light dark:border-gray-700 hover:border-primary dark:hover:border-primary flex items-center justify-center text-gray-300 hover:text-primary dark:text-gray-600 dark:hover:text-primary transition-colors">
+<span class="material-icons-round text-2xl">check</span>
+</button>
+</div>
+</div>
+</section>
+<section>
+<div class="flex items-center justify-between mb-4 mt-8">
+<h2 class="text-lg font-bold text-text-light dark:text-text-dark opacity-60">Completed Today</h2>
+<span class="text-xs font-bold text-primary dark:text-white bg-primary/10 dark:bg-primary/20 px-2 py-1 rounded-lg">2/4 Done</span>
+</div>
+<div class="space-y-4 opacity-60 hover:opacity-100 transition-opacity">
+<div class="p-5 bg-surface-light dark:bg-surface-dark/50 rounded-2xl border border-transparent dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 font-bold">
+<span class="material-icons-round text-2xl">done</span>
+</div>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark text-lg line-through decoration-2 decoration-gray-300 dark:decoration-gray-600">Morning Fasting</h3>
+<p class="text-sm text-text-subtle-light dark:text-text-subtle-dark">Recorded: 105 mg/dL</p>
+</div>
+</div>
+<div class="w-12 h-12 flex items-center justify-center text-primary dark:text-white">
+<span class="material-icons-round text-2xl">check_circle</span>
+</div>
+</div>
+<div class="p-5 bg-surface-light dark:bg-surface-dark/50 rounded-2xl border border-transparent dark:border-border-dark flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center justify-center w-12 h-12 rounded-xl bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 font-bold">
+<span class="material-icons-round text-2xl">done</span>
+</div>
+<div>
+<h3 class="font-bold text-text-light dark:text-text-dark text-lg line-through decoration-2 decoration-gray-300 dark:decoration-gray-600">Metformin</h3>
+<p class="text-sm text-text-subtle-light dark:text-text-subtle-dark">500mg • Breakfast</p>
+</div>
+</div>
+<div class="w-12 h-12 flex items-center justify-center text-primary dark:text-white">
+<span class="material-icons-round text-2xl">check_circle</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<div class="fixed bottom-24 right-6 z-30">
+<button class="w-16 h-16 rounded-full bg-primary shadow-float flex items-center justify-center text-white hover:scale-105 active:scale-95 transition-transform duration-200 group">
+<span class="material-icons-round text-3xl group-hover:rotate-90 transition-transform duration-300">add</span>
+</button>
+</div>
+<nav class="h-20 bg-background-light dark:bg-surface-dark border-t border-gray-100 dark:border-border-dark flex items-center justify-around px-2 pb-2 fixed bottom-0 w-full z-20">
+<a class="flex flex-col items-center justify-center w-16 h-full text-text-subtle-light dark:text-text-subtle-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<span class="material-icons-round text-2xl mb-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full text-primary dark:text-white transition-colors" href="#">
+<span class="material-icons-round text-2xl mb-1">notifications</span>
+<span class="text-[10px] font-bold">Reminders</span>
+</a>
+<div class="w-16"></div>
+<a class="flex flex-col items-center justify-center w-16 h-full text-text-subtle-light dark:text-text-subtle-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<span class="material-icons-round text-2xl mb-1">show_chart</span>
+<span class="text-[10px] font-bold">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center w-16 h-full text-text-subtle-light dark:text-text-subtle-dark hover:text-primary dark:hover:text-white transition-colors" href="#">
+<span class="material-icons-round text-2xl mb-1">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</nav>
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-10 pointer-events-none">
+<div class="absolute top-[-10%] right-[-10%] w-[300px] h-[300px] rounded-full bg-primary/5 dark:bg-primary/10 blur-3xl"></div>
+<div class="absolute bottom-[20%] left-[-10%] w-[250px] h-[250px] rounded-full bg-secondary/5 dark:bg-secondary/10 blur-3xl"></div>
+</div>
+<div class="fixed bottom-2 w-full flex justify-center z-50 pointer-events-none">
+<div class="w-32 h-1 bg-black/20 dark:bg-white/20 rounded-full"></div>
+</div>
+
+</body></html>

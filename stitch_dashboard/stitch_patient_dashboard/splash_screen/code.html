@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MyGlucoPal Splash Screen</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#4c1d95", // Deep violet/indigo based on screenshot
+                        "background-light": "#ffffff",
+                        "background-dark": "#1e1e1e",
+                        "brand-purple-start": "#5b21b6",
+                        "brand-purple-end": "#312e81",
+                    },
+                    fontFamily: {
+                        display: ["DM Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display antialiased min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#7e22ce] via-[#4c1d95] to-[#312e81] dark:from-[#581c87] dark:via-[#3b0764] dark:to-[#1e1b4b]">
+<div class="absolute top-0 w-full px-6 py-4 flex justify-between items-center text-white z-10">
+<div class="text-sm font-semibold">9:41</div>
+<div class="flex space-x-2 items-center">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm transform rotate-90">battery_full</span>
+</div>
+</div>
+<div class="flex flex-col items-center justify-center flex-grow w-full max-w-md px-6 text-center animate-fade-in-up">
+<div class="mb-6 relative">
+<svg class="text-white drop-shadow-lg" fill="none" height="120" viewBox="0 0 120 120" width="120" xmlns="http://www.w3.org/2000/svg">
+<path d="M60 110C87.6142 110 110 87.6142 110 60C110 32.3858 87.6142 10 60 10C32.3858 10 10 32.3858 10 60C10 87.6142 32.3858 110 60 110Z" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-width="8"></path>
+<path d="M60 10C60 10 30 35 30 60C30 85 60 110 60 110" stroke="white" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.4" stroke-width="8"></path>
+<circle cx="85" cy="35" fill="white" r="8"></circle>
+</svg>
+</div>
+<h1 class="text-5xl font-bold text-white tracking-tight mb-12 drop-shadow-md">
+            MyGlucoPal
+        </h1>
+<div class="space-y-2">
+<p class="text-xl font-medium text-white/90 leading-relaxed">
+                The path to living well
+            </p>
+<p class="text-xl font-medium text-white/90 leading-relaxed">
+                with diabetes
+            </p>
+</div>
+</div>
+<div class="absolute bottom-2 w-full flex justify-center pb-6">
+<div class="w-32 h-1.5 bg-white/30 rounded-full"></div>
+</div>
+<style>@keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out forwards;
+        }
+    </style>
+
+</body></html>

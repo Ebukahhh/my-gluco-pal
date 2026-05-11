@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MyGlucoPal - Manual Glucose Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#3D0099", // Deep indigo from Epsy splash
+              "primary-soft": "#EBE4FF", // Very light indigo for backgrounds
+              "background-light": "#FFFFFF",
+              "background-dark": "#121212",
+              "text-light": "#1A1A1A",
+              "text-dark": "#F5F5F5",
+              "accent-teal": "#47CACC", // Teal from Epsy card
+              "accent-pink": "#FF4D8D", // Pink from Epsy card
+            },
+            fontFamily: {
+              display: ["Inter", "system-ui", "sans-serif"],
+              sans: ["Inter", "system-ui", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "12px",
+              xl: "20px",
+              "2xl": "32px",
+            },
+            boxShadow: {
+              'soft': '0 4px 20px rgba(61, 0, 153, 0.08)',
+            }
+          },
+        },
+      };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark min-h-screen flex flex-col antialiased">
+<div class="px-6 pt-5 pb-2 flex justify-between items-center text-sm font-medium">
+<span>9:41</span>
+<div class="flex gap-2 items-center">
+<span class="material-icons-round text-base">signal_cellular_alt</span>
+<span class="material-icons-round text-base">wifi</span>
+<span class="material-icons-round text-base">battery_full</span>
+</div>
+</div>
+<header class="px-6 py-4 flex items-center justify-between">
+<button class="p-2 -ml-2 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round text-2xl text-primary dark:text-white">close</span>
+</button>
+<h1 class="text-lg font-bold text-primary dark:text-white">Log Glucose</h1>
+<button class="p-2 -mr-2 text-primary font-medium hover:opacity-80 dark:text-white">
+            History
+        </button>
+</header>
+<main class="flex-1 flex flex-col px-6 max-w-md mx-auto w-full">
+<div class="mt-8 mb-10 flex flex-col items-center justify-center">
+<div class="relative flex items-baseline">
+<input autofocus="" class="text-7xl font-bold text-center w-48 border-none bg-transparent focus:ring-0 p-0 text-primary dark:text-white placeholder-gray-200 dark:placeholder-gray-700 caret-accent-pink" placeholder="100" type="number"/>
+<span class="text-xl font-medium text-gray-400 dark:text-gray-500 ml-2">mg/dL</span>
+</div>
+<p class="text-sm text-gray-500 dark:text-gray-400 mt-2 font-medium">Blood Sugar Level</p>
+</div>
+<div class="mb-8">
+<h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-4 px-1">Context</h3>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 p-3 rounded-xl border-2 border-primary bg-primary-soft dark:bg-primary dark:bg-opacity-20 text-primary dark:text-white transition-all shadow-soft">
+<span class="material-icons-round text-lg">restaurant</span>
+<span class="font-medium text-sm">Before Meal</span>
+</button>
+<button class="flex items-center justify-center gap-2 p-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 transition-all">
+<span class="material-icons-round text-lg">restaurant_menu</span>
+<span class="font-medium text-sm">After Meal</span>
+</button>
+<button class="flex items-center justify-center gap-2 p-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 transition-all">
+<span class="material-icons-round text-lg">bedtime</span>
+<span class="font-medium text-sm">Bedtime</span>
+</button>
+<button class="flex items-center justify-center gap-2 p-3 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-primary/50 dark:hover:border-primary/50 bg-white dark:bg-gray-800 text-gray-600 dark:text-gray-300 transition-all">
+<span class="material-icons-round text-lg">fitness_center</span>
+<span class="font-medium text-sm">Exercise</span>
+</button>
+</div>
+</div>
+<div class="mb-auto">
+<h3 class="text-sm font-semibold text-gray-900 dark:text-gray-200 mb-4 px-1">How are you feeling?</h3>
+<div class="flex gap-4 overflow-x-auto pb-4 hide-scrollbar">
+<button class="flex flex-col items-center gap-2 min-w-[70px] group">
+<div class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-2xl group-hover:bg-primary-soft dark:group-hover:bg-gray-700 transition-colors border border-gray-100 dark:border-gray-700">
+                        😃
+                    </div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">Great</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-[70px] group">
+<div class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-2xl group-hover:bg-primary-soft dark:group-hover:bg-gray-700 transition-colors border border-gray-100 dark:border-gray-700">
+                        🙂
+                    </div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">Good</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-[70px] group">
+<div class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-2xl group-hover:bg-primary-soft dark:group-hover:bg-gray-700 transition-colors border border-gray-100 dark:border-gray-700">
+                        😐
+                    </div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">Okay</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-[70px] group">
+<div class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-2xl group-hover:bg-primary-soft dark:group-hover:bg-gray-700 transition-colors border border-gray-100 dark:border-gray-700">
+                        🥴
+                    </div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">Low</span>
+</button>
+<button class="flex flex-col items-center gap-2 min-w-[70px] group">
+<div class="w-14 h-14 rounded-full bg-gray-50 dark:bg-gray-800 flex items-center justify-center text-2xl group-hover:bg-primary-soft dark:group-hover:bg-gray-700 transition-colors border border-gray-100 dark:border-gray-700">
+                        😫
+                    </div>
+<span class="text-xs font-medium text-gray-500 dark:text-gray-400">High</span>
+</button>
+</div>
+<div class="relative mt-4">
+<input class="w-full rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800/50 py-3.5 px-4 text-sm focus:border-primary focus:ring-primary dark:text-white dark:placeholder-gray-500" placeholder="Add a note (optional)..." type="text"/>
+</div>
+</div>
+<div class="mb-8 flex justify-center">
+<button class="inline-flex items-center gap-2 px-4 py-2 bg-gray-50 dark:bg-gray-800 rounded-full text-xs font-semibold text-gray-500 dark:text-gray-400 hover:text-primary dark:hover:text-white transition-colors">
+<span class="material-icons-round text-sm">schedule</span>
+                Today, 9:41 AM
+                <span class="material-icons-round text-sm">expand_more</span>
+</button>
+</div>
+<div class="pb-8">
+<button class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-indigo-500/30 transform active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+<span>Save Log</span>
+<span class="material-icons-round text-lg">check</span>
+</button>
+</div>
+</main>
+<div class="flex justify-center pb-2">
+<div class="w-32 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+</div>
+
+</body></html>

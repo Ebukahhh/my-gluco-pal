@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Pal Chat - MyGlucoPal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#3E1399", // Indigo/Purple from Epsy inspiration
+                        secondary: "#F04294", // Pink accent from Epsy inspiration
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#121212",
+                        "surface-light": "#F3F4F6",
+                        "surface-dark": "#1E1E1E",
+                        "bubble-received-light": "#F2F4F8",
+                        "bubble-received-dark": "#2C2C2C",
+                        "text-main-light": "#1F2937",
+                        "text-main-dark": "#E5E7EB",
+                        "text-sub-light": "#6B7280",
+                        "text-sub-dark": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        display: ["Nunito", "sans-serif"],
+                        body: ["Nunito", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem",
+                        'xl': '1.5rem',
+                        '2xl': '2rem',
+                    },
+                },
+            },
+        };
+    </script>
+<style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark text-text-main-light dark:text-text-main-dark h-screen overflow-hidden flex flex-col antialiased">
+<div class="h-12 w-full bg-primary flex items-center justify-between px-6 pt-2 shrink-0 z-20">
+<div class="text-white text-xs font-semibold">9:41</div>
+<div class="flex gap-1.5 items-center">
+<span class="material-icons-outlined text-white text-[16px]">signal_cellular_alt</span>
+<span class="material-icons-outlined text-white text-[16px]">wifi</span>
+<span class="material-icons-outlined text-white text-[16px] rotate-90">battery_full</span>
+</div>
+</div>
+<header class="bg-primary text-white shadow-md shrink-0 z-10 rounded-b-3xl">
+<div class="flex items-center justify-between px-4 pb-4 pt-1">
+<button class="p-2 rounded-full hover:bg-white/10 transition">
+<span class="material-icons-outlined">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center">
+<h1 class="text-lg font-bold tracking-wide">Dr. Emily Chen</h1>
+<div class="flex items-center gap-1.5">
+<span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+<span class="text-xs text-indigo-100 font-medium">Online</span>
+</div>
+</div>
+<button class="p-2 rounded-full hover:bg-white/10 transition">
+<span class="material-icons-outlined">info</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto p-4 space-y-6 no-scrollbar relative">
+<div class="flex justify-center">
+<span class="text-xs text-text-sub-light dark:text-text-sub-dark bg-surface-light dark:bg-surface-dark px-3 py-1 rounded-full">Today, 9:30 AM</span>
+</div>
+<div class="flex items-end gap-2 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0 border-2 border-white dark:border-gray-800 shadow-sm">
+<img alt="Dr. Emily Chen Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAlpeN-lk7YNGIGvMBOiyP_QG-ClKU4KKb2qTtJtyLe_g4kixX3zq6HwH2l7kdk_ilScMo9nnofzR0Am0Cr8pYqkNIo7P0FLy4egJemUZEeDd0rVzk_f4WNQ7xyIT02xY8v0kpBLHcOzH5IzRLKtdQAXVEHQ8G3V61dHWA4w2xb4926Jzahn-R_D19qLeHs4KC3SyMbH_n0gF09slvkImT8cHNQDHiSV2P_Gerh7ICioIRIh6BQxObpWIq3_LSB8JikPbOPCWVlKw"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-bubble-received-light dark:bg-bubble-received-dark p-4 rounded-2xl rounded-bl-none text-sm text-text-main-light dark:text-text-main-dark shadow-sm">
+<p>Good morning! I reviewed your glucose logs from yesterday. The post-lunch spike is a bit higher than we'd like.</p>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-2 max-w-[85%]">
+<div class="w-8 h-8 opacity-0 flex-shrink-0"></div> 
+<div class="flex flex-col gap-1">
+<div class="bg-bubble-received-light dark:bg-bubble-received-dark p-4 rounded-2xl rounded-tl-md rounded-bl-none text-sm text-text-main-light dark:text-text-main-dark shadow-sm">
+<p>Did you remember to log your carb intake for that meal? It might help us adjust the dosage.</p>
+</div>
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark ml-1">9:32 AM</span>
+</div>
+</div>
+<div class="flex flex-row-reverse items-end gap-2 max-w-[85%] ml-auto">
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary p-4 rounded-2xl rounded-br-none text-sm text-white shadow-md relative group">
+<p>Hi Dr. Chen! Yes, I had a larger serving of rice than usual. I forgot to log it immediately.</p>
+<span class="absolute bottom-1 right-2 opacity-60">
+</span>
+</div>
+</div>
+</div>
+<div class="flex flex-row-reverse items-end gap-2 max-w-[85%] ml-auto">
+<div class="flex flex-col gap-1 items-end">
+<div class="bg-primary p-3 rounded-2xl rounded-tr-md rounded-br-none text-white shadow-md flex items-center gap-3">
+<div class="w-10 h-10 bg-white/20 rounded-lg flex items-center justify-center text-white">
+<span class="material-icons-outlined">restaurant</span>
+</div>
+<div class="flex flex-col mr-2">
+<span class="text-xs font-semibold opacity-90">Lunch_Log_Oct24.pdf</span>
+<span class="text-[10px] opacity-70">145 KB • PDF</span>
+</div>
+<button class="material-icons-outlined text-white text-lg">download</button>
+</div>
+<div class="flex items-center gap-1 mr-1">
+<span class="text-[10px] text-text-sub-light dark:text-text-sub-dark">9:35 AM</span>
+<span class="material-icons-outlined text-[12px] text-primary dark:text-indigo-400">done_all</span>
+</div>
+</div>
+</div>
+<div class="flex items-end gap-2 max-w-[85%]">
+<div class="w-8 h-8 rounded-full bg-gray-200 dark:bg-gray-700 overflow-hidden flex-shrink-0 border-2 border-white dark:border-gray-800 shadow-sm">
+<img alt="Dr. Emily Chen Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG3i6edRb8FBZ8Dms9xLKp0liQiuHH9UsqwQYLF76r3b4ztR4kYvyxYyyPiWo4UAjDdxQi_sUKF3sPxkrSTCAYtFnFNqlHDol1v_xzut_exvjqKsL7QhxYQ-dKz2FXJ6tTOIy30NfpEwu3ghDnmnmntWJAQ32txpW57txG2FIzj9cKB5CTw8TrfeXRmKKfMz9X75yt4eBiNXUJcZL9RrpHGdbOg9KO-YpObfcqe4waUDMP5_UzDvek3D3UoKR1riXNNmJGZ7vpuQ"/>
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-bubble-received-light dark:bg-bubble-received-dark p-4 rounded-2xl rounded-bl-none text-sm text-text-main-light dark:text-text-main-dark shadow-sm">
+<p>Thanks for sending that over. No worries, it happens. Let's try to keep the carb count slightly lower for dinner tonight.</p>
+</div>
+<div class="bg-bubble-received-light dark:bg-bubble-received-dark px-4 py-3 w-16 rounded-2xl rounded-tl-md rounded-bl-none shadow-sm flex items-center gap-1">
+<div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0ms"></div>
+<div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 150ms"></div>
+<div class="w-1.5 h-1.5 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 300ms"></div>
+</div>
+</div>
+</div>
+<div class="h-4"></div> 
+</main>
+<footer class="bg-background-light dark:bg-surface-dark px-4 py-3 shrink-0 border-t border-gray-100 dark:border-gray-800 safe-area-bottom">
+<div class="flex gap-2 overflow-x-auto pb-3 no-scrollbar mb-1">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-primary dark:text-indigo-300 text-xs font-semibold border border-indigo-100 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
+                Share Glucose Log
+            </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-primary dark:text-indigo-300 text-xs font-semibold border border-indigo-100 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
+                Schedule Call
+            </button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-indigo-50 dark:bg-indigo-900/30 text-primary dark:text-indigo-300 text-xs font-semibold border border-indigo-100 dark:border-indigo-800/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 transition-colors">
+                Report Symptom
+            </button>
+</div>
+<div class="flex items-end gap-2">
+<button class="p-2.5 text-text-sub-light dark:text-text-sub-dark hover:text-primary dark:hover:text-indigo-400 transition-colors rounded-full hover:bg-surface-light dark:hover:bg-surface-dark">
+<span class="material-icons-outlined text-[24px]">add_circle_outline</span>
+</button>
+<div class="flex-1 bg-surface-light dark:bg-[#2C2C2C] rounded-[24px] px-4 py-2.5 flex items-center min-h-[44px] focus-within:ring-2 focus-within:ring-primary/20 transition-all border border-transparent dark:border-gray-700">
+<input class="bg-transparent border-none outline-none text-sm w-full text-text-main-light dark:text-text-main-dark placeholder-gray-400 dark:placeholder-gray-500 focus:ring-0 p-0 m-0" placeholder="Type a message..." type="text"/>
+<button class="ml-2 text-text-sub-light dark:text-text-sub-dark hover:text-primary dark:hover:text-indigo-400 transition-colors">
+<span class="material-icons-outlined text-[20px]">sentiment_satisfied_alt</span>
+</button>
+</div>
+<button class="p-2.5 bg-primary text-white rounded-full shadow-lg shadow-indigo-200 dark:shadow-none hover:bg-indigo-800 transition transform active:scale-95 flex items-center justify-center">
+<span class="material-icons-outlined text-[20px] ml-0.5">send</span>
+</button>
+</div>
+<div class="h-6 w-full flex justify-center items-end mt-2">
+<div class="w-1/3 h-1 bg-gray-300 dark:bg-gray-600 rounded-full"></div>
+</div>
+</footer>
+
+</body></html>

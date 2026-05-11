@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Emergency SOS - MyGlucoPal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#390099", // Indigo from Epsy logo
+                        secondary: "#FF3B30", // Urgent Red for SOS
+                        "background-light": "#FFFFFF",
+                        "background-dark": "#1A1A2E",
+                        "surface-light": "#F3F4F6",
+                        "surface-dark": "#2D2D44",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem", // Rounded aesthetic
+                        'xl': '1.5rem',
+                        '2xl': '2rem',
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1.5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                },
+            },
+        };
+    </script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .progress-ring__circle {
+            transition: stroke-dashoffset 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark h-screen flex flex-col justify-between overflow-hidden relative selection:bg-primary selection:text-white">
+<div class="px-6 pt-12 pb-4 flex justify-between items-center z-10">
+<div class="text-sm font-semibold text-gray-900 dark:text-white">9:41</div>
+<div class="flex space-x-2 text-gray-900 dark:text-white">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm">battery_full</span>
+</div>
+</div>
+<div class="flex-1 flex flex-col items-center justify-center px-6 relative z-10">
+<div class="absolute top-20 flex items-center space-x-2 animate-fade-in-down">
+<span class="material-icons-round text-primary text-3xl">water_drop</span> 
+<h1 class="text-2xl font-bold text-primary dark:text-white tracking-tight">MyGlucoPal</h1>
+</div>
+<div class="text-center mb-12 space-y-2 max-w-xs mx-auto">
+<h2 class="text-3xl font-extrabold text-gray-900 dark:text-white">Emergency SOS</h2>
+<p class="text-gray-500 dark:text-gray-400 font-medium leading-relaxed">
+                Contacting your emergency contacts and emergency services in...
+            </p>
+</div>
+<div class="relative w-64 h-64 flex items-center justify-center mb-12">
+<div class="absolute inset-0 bg-red-100 dark:bg-red-900/20 rounded-full animate-ping opacity-75"></div>
+<svg class="w-full h-full transform -rotate-90 drop-shadow-xl" viewBox="0 0 120 120">
+<circle class="text-gray-200 dark:text-gray-700" cx="60" cy="60" fill="transparent" r="52" stroke="currentColor" stroke-width="8"></circle>
+<circle class="text-secondary progress-ring__circle" cx="60" cy="60" fill="transparent" r="52" stroke="currentColor" stroke-dasharray="326.72" stroke-dashoffset="65" stroke-linecap="round" stroke-width="8"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-6xl font-black text-gray-900 dark:text-white tabular-nums">5</span>
+<span class="text-sm font-semibold text-secondary uppercase tracking-widest mt-1">Seconds</span>
+</div>
+</div>
+<div class="bg-surface-light dark:bg-surface-dark rounded-2xl p-4 w-full max-w-sm mb-6 flex items-start space-x-3 shadow-sm border border-transparent dark:border-gray-700">
+<div class="bg-red-100 dark:bg-red-900/30 p-2 rounded-full shrink-0">
+<span class="material-icons-round text-secondary text-xl">warning</span>
+</div>
+<div>
+<p class="text-sm font-bold text-gray-900 dark:text-white">Severe Hypoglycemia Detected</p>
+<p class="text-xs text-gray-500 dark:text-gray-400 mt-1">Last reading: 45 mg/dL at 9:38 AM</p>
+</div>
+</div>
+</div>
+<div class="px-6 pb-12 w-full max-w-md mx-auto z-10">
+<button class="w-full bg-primary hover:bg-opacity-90 active:scale-[0.98] transition-all duration-200 text-white font-bold text-lg py-4 rounded-full shadow-lg shadow-indigo-200 dark:shadow-none flex items-center justify-center space-x-2">
+<span class="material-icons-round">close</span>
+<span>Cancel Emergency Call</span>
+</button>
+<div class="mt-6 text-center">
+<button class="text-sm font-semibold text-gray-400 dark:text-gray-500 hover:text-gray-600 dark:hover:text-gray-300 transition-colors">
+                I'm okay, false alarm
+            </button>
+</div>
+</div>
+<div class="fixed top-0 left-0 w-full h-full overflow-hidden -z-0 pointer-events-none">
+<div class="absolute -top-32 -right-32 w-96 h-96 bg-indigo-100 dark:bg-primary/20 rounded-full blur-3xl opacity-60"></div>
+<div class="absolute top-1/2 -left-20 w-72 h-72 bg-purple-100 dark:bg-purple-900/20 rounded-full blur-3xl opacity-40"></div>
+</div>
+<script>
+        // Simple script to simulate countdown progress for visual effect
+        const circle = document.querySelector('.progress-ring__circle');
+        const radius = circle.r.baseVal.value;
+        const circumference = radius * 2 * Math.PI;
+        circle.style.strokeDasharray = `${circumference} ${circumference}`;
+        circle.style.strokeDashoffset = circumference;
+        function setProgress(percent) {
+            const offset = circumference - percent / 100 * circumference;
+            circle.style.strokeDashoffset = offset;
+        }
+        // Initialize at roughly 80% to show progress
+        setProgress(80);
+    </script>
+
+</body></html>

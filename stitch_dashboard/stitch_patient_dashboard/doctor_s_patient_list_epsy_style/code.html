@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Doctor's Patient List - MyGlucoPal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#391484", // Deep Indigo from Epsy logo
+                        secondary: "#FF4081", // Pink accent from Epsy buttons/highlights
+                        "background-light": "#F7F8FA",
+                        "background-dark": "#121212",
+                        "surface-light": "#FFFFFF",
+                        "surface-dark": "#1E1E1E",
+                        "text-primary-light": "#391484", // Dark purple text
+                        "text-primary-dark": "#E0E0E0",
+                        "text-secondary-light": "#6B7280",
+                        "text-secondary-dark": "#9CA3AF",
+                        "accent-green": "#10B981", // Success green
+                        "accent-red": "#EF4444",   // Alert red
+                    },
+                    fontFamily: {
+                        display: ["DM Sans", "sans-serif"],
+                        sans: ["DM Sans", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "1rem", // Soft rounded look
+                        'xl': '1.5rem',
+                        '2xl': '2rem',
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(57, 20, 132, 0.08)',
+                        'card': '0 2px 10px rgba(0, 0, 0, 0.03)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>.no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background-light dark:bg-background-dark font-sans h-screen flex flex-col overflow-hidden text-gray-800 dark:text-gray-200 antialiased selection:bg-primary selection:text-white">
+<div class="w-full h-12 flex items-end justify-between px-6 pb-2 text-xs font-medium z-50 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md sticky top-0">
+<span class="dark:text-white">9:41</span>
+<div class="flex gap-1.5 items-center dark:text-white">
+<span class="material-icons-round text-sm">signal_cellular_alt</span>
+<span class="material-icons-round text-sm">wifi</span>
+<span class="material-icons-round text-sm rotate-90">battery_full</span>
+</div>
+</div>
+<header class="px-6 pt-2 pb-6 bg-background-light dark:bg-background-dark z-40">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/30">
+<span class="material-icons-round text-xl">medication</span>
+</div>
+<div>
+<h1 class="text-xl font-bold text-text-primary-light dark:text-white tracking-tight">MyGlucoPal</h1>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark font-medium">Dr. Sarah Mitchell</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full bg-white dark:bg-surface-dark flex items-center justify-center text-text-primary-light dark:text-white shadow-soft hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors">
+<span class="material-icons-round">notifications_none</span>
+</button>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+<span class="material-icons-round text-primary/40 dark:text-gray-400">search</span>
+</div>
+<input class="block w-full pl-11 pr-4 py-3.5 bg-white dark:bg-surface-dark border-none rounded-2xl text-sm shadow-soft placeholder-gray-400 dark:placeholder-gray-500 focus:ring-2 focus:ring-primary/20 dark:focus:ring-primary/40 text-gray-900 dark:text-white transition-all" placeholder="Search patients by name or ID..." type="text"/>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto px-6 pb-24 no-scrollbar">
+<div class="flex gap-3 mb-6 overflow-x-auto no-scrollbar pb-2">
+<button class="px-5 py-2 rounded-full bg-primary text-white text-sm font-medium shadow-lg shadow-primary/20 whitespace-nowrap">
+                All Patients
+            </button>
+<button class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark text-text-secondary-light dark:text-gray-300 text-sm font-medium border border-gray-100 dark:border-gray-700 whitespace-nowrap">
+                Critical
+            </button>
+<button class="px-5 py-2 rounded-full bg-white dark:bg-surface-dark text-text-secondary-light dark:text-gray-300 text-sm font-medium border border-gray-100 dark:border-gray-700 whitespace-nowrap">
+                Review Needed
+            </button>
+</div>
+<h2 class="text-lg font-bold text-text-primary-light dark:text-white mb-4 flex items-center justify-between">
+            Recent Updates
+            <span class="text-xs font-normal text-text-secondary-light dark:text-gray-400 cursor-pointer">View all</span>
+</h2>
+<div class="space-y-4">
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl shadow-card border-l-4 border-accent-red flex items-center justify-between group active:scale-[0.98] transition-transform duration-200">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Patient profile" class="w-12 h-12 rounded-full object-cover ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZgQz7JkYqlpJViVYh8F6fGsIlmaeeRiPwPf58CpakFvqBwJk5fLLy2eXpmxF_fVxzfOa_Jw2xImj5ErF5f2MVMmy1Oe3Aaic0-02YiP1HAuBeF9HE-XlAu6Azi3elXtwG-tx5-qkSqQP3lwXo8yAEqEZhKED442lQ6Yv6mMxU6iH5n35-rfBnJ8jQPLsdtCULESg1R84GGf0KBwcEO_4ds7j6KHssVqyY-Qo-lRg0ffVT0BWumvP20DqrPWprkn83pwd0MJgdBA"/>
+<div class="absolute -bottom-1 -right-1 bg-white dark:bg-surface-dark p-0.5 rounded-full">
+<div class="w-3 h-3 bg-accent-red rounded-full border-2 border-white dark:border-surface-dark"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-text-primary-light dark:text-white text-base">Eleanor Pena</h3>
+<p class="text-xs text-text-secondary-light dark:text-gray-400 mt-0.5">Last reading: <span class="font-semibold text-accent-red">240 mg/dL</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">10m ago</span>
+<span class="material-icons-round text-gray-300 dark:text-gray-600">chevron_right</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl shadow-card border-l-4 border-transparent flex items-center justify-between group active:scale-[0.98] transition-transform duration-200">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Patient profile" class="w-12 h-12 rounded-full object-cover ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvDhCO71HFtEoBt155AU5tPUVxVaf_SUOydf2vJeOGFEkOAfMOdsOZkh2JRTwQHwVMLgaurNBbDJeVYWMi0KBMZAhln80AE0BgP3TttP3HjEegKv6eR5PkpJzkliFPl2sdCPpfcjWE6u8tY5eZ2dAVGTi7nr9MwK0DiJDOsQlci2s2oXLmKi9RCpCH84-9IPJTF1KtAEnw_4Bi2E4veCHIHyoHyypGd9MhRIw3PF3JNVQfw9D_bSk69FL0UHuigjt6QiiObBt-xA"/>
+<div class="absolute -bottom-1 -right-1 bg-white dark:bg-surface-dark p-0.5 rounded-full">
+<div class="w-3 h-3 bg-accent-green rounded-full border-2 border-white dark:border-surface-dark"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-text-primary-light dark:text-white text-base">Guy Hawkins</h3>
+<p class="text-xs text-text-secondary-light dark:text-gray-400 mt-0.5">Last reading: <span class="font-medium text-text-secondary-light dark:text-gray-300">98 mg/dL</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">2h ago</span>
+<span class="material-icons-round text-gray-300 dark:text-gray-600">chevron_right</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl shadow-card border-l-4 border-transparent flex items-center justify-between group active:scale-[0.98] transition-transform duration-200">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Patient profile" class="w-12 h-12 rounded-full object-cover ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB41G15r1XrvqqOPHgi4vInB4OITFO-g10FdTlRaJUNmuPM5anF6-ZVG5kvh0FVFkOUDKZeNovCGQ-Fy6pqkFXk0EKtFFBe4rejlTq5G7x5KXXq7xnvoWDOAnqB9GKMvqC6sKAnsOfKx88c9UcHXEgcrrM_wtZE6ytedaHEvD_-sI2bSQV2ZI9qzEDgXH3YQFQjPLHMI9oIRngBeteYQ38dJUNgAaTrxcuggYOrIwHAu0Dq0rzbDDPjrC64fPNqVfxi4BJINAOuew"/>
+<div class="absolute -bottom-1 -right-1 bg-white dark:bg-surface-dark p-0.5 rounded-full">
+<div class="w-3 h-3 bg-accent-green rounded-full border-2 border-white dark:border-surface-dark"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-text-primary-light dark:text-white text-base">Kristin Watson</h3>
+<p class="text-xs text-text-secondary-light dark:text-gray-400 mt-0.5">Last reading: <span class="font-medium text-text-secondary-light dark:text-gray-300">112 mg/dL</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">4h ago</span>
+<span class="material-icons-round text-gray-300 dark:text-gray-600">chevron_right</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl shadow-card border-l-4 border-transparent flex items-center justify-between group active:scale-[0.98] transition-transform duration-200 opacity-80">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Patient profile" class="w-12 h-12 rounded-full object-cover ring-2 ring-white dark:ring-surface-dark grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHFvF-etvDMOsETDvx3x-zk1KyEaVICDGDhokb-4WLIoAGTjjoV9j90PZt4ey7s9KY2U_koJcY6ZUpBqamRzOPnXG0z3Tw18hzvHHZeNmbDj2GO2WeJCLxVrYhJrZ9ZD_OucxK4MStk985Eh37nYY1p7-nETRyAkS7UoGWt3p-sQ1KsFqDRBfh2L0ryOzQRBEp4oBa8Wzn1-YoOmGtdnmLqRQ-ubjmIWviRh_04K3GEaN2ZEp9Bk1jvNJLWefBUD9MMV0-Y9fxNA"/>
+<div class="absolute -bottom-1 -right-1 bg-white dark:bg-surface-dark p-0.5 rounded-full">
+<div class="w-3 h-3 bg-gray-400 rounded-full border-2 border-white dark:border-surface-dark"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-text-primary-light dark:text-white text-base">Albert Flores</h3>
+<p class="text-xs text-text-secondary-light dark:text-gray-400 mt-0.5">Last reading: <span class="font-medium text-text-secondary-light dark:text-gray-300">No data today</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">1d ago</span>
+<span class="material-icons-round text-gray-300 dark:text-gray-600">chevron_right</span>
+</div>
+</div>
+<div class="bg-white dark:bg-surface-dark p-4 rounded-2xl shadow-card border-l-4 border-transparent flex items-center justify-between group active:scale-[0.98] transition-transform duration-200">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Patient profile" class="w-12 h-12 rounded-full object-cover ring-2 ring-white dark:ring-surface-dark" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBdGpg9l5JDZIilp0vTJe5PX423-P68rrn2fLpt4fp03dDLI6PfitiFZb-XLqxhqu-u5BeVcWZCTeA8bks1WEZkmIaiZhbmXw8-QG3QamlIxbISNnhPXfnv3K2FC5rwCHaxI9QJHPCm-WXA2n4IQMfIWKFievSzho2kqLTLymMmrv9vvEcNT1FxVCylT2a2PSI4llEOZu7xWAKQN-fkYRdQrhyUY5BV8Kj6yFr8gCniTng7z1Yb69iaoN2C0evhKnLu1skkYNrjYA"/>
+<div class="absolute -bottom-1 -right-1 bg-white dark:bg-surface-dark p-0.5 rounded-full">
+<div class="w-3 h-3 bg-accent-green rounded-full border-2 border-white dark:border-surface-dark"></div>
+</div>
+</div>
+<div>
+<h3 class="font-bold text-text-primary-light dark:text-white text-base">Esther Howard</h3>
+<p class="text-xs text-text-secondary-light dark:text-gray-400 mt-0.5">Last reading: <span class="font-medium text-text-secondary-light dark:text-gray-300">105 mg/dL</span></p>
+</div>
+</div>
+<div class="flex flex-col items-end gap-1">
+<span class="text-xs text-gray-400 dark:text-gray-500 font-medium">Yesterday</span>
+<span class="material-icons-round text-gray-300 dark:text-gray-600">chevron_right</span>
+</div>
+</div>
+</div>
+<button class="fixed bottom-24 right-6 w-14 h-14 bg-secondary text-white rounded-full shadow-lg shadow-secondary/40 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-30">
+<span class="material-icons-round text-2xl">person_add</span>
+</button>
+</main>
+<nav class="fixed bottom-0 w-full bg-white dark:bg-surface-dark border-t border-gray-100 dark:border-gray-800 px-6 py-3 pb-8 z-40 flex justify-between items-center shadow-[0_-5px_20px_rgba(0,0,0,0.03)] dark:shadow-[0_-5px_20px_rgba(0,0,0,0.2)]">
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-icons-round text-primary dark:text-primary text-2xl group-hover:scale-110 transition-transform">people_alt</span>
+<span class="text-[10px] font-bold text-primary dark:text-primary">Patients</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-icons-round text-gray-400 dark:text-gray-500 text-2xl group-hover:text-primary dark:group-hover:text-white transition-colors">calendar_today</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary dark:group-hover:text-white transition-colors">Schedule</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-icons-round text-gray-400 dark:text-gray-500 text-2xl group-hover:text-primary dark:group-hover:text-white transition-colors">chat_bubble_outline</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary dark:group-hover:text-white transition-colors">Messages</span>
+</button>
+<button class="flex flex-col items-center gap-1 group">
+<span class="material-icons-round text-gray-400 dark:text-gray-500 text-2xl group-hover:text-primary dark:group-hover:text-white transition-colors">settings</span>
+<span class="text-[10px] font-medium text-gray-400 dark:text-gray-500 group-hover:text-primary dark:group-hover:text-white transition-colors">Settings</span>
+</button>
+</nav>
+<div class="fixed bottom-1 left-1/2 transform -translate-x-1/2 w-32 h-1 bg-gray-300 dark:bg-gray-600 rounded-full z-50"></div>
+
+</body></html>
