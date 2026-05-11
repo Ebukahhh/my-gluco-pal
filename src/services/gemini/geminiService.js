@@ -1,5 +1,6 @@
 import axios from 'axios';
-import { GROQ_API_KEY } from '../../config/keys';
+
+const GROQ_API_KEY = process.env.EXPO_PUBLIC_GROQ_API_KEY;
 const BASE_URL = 'https://api.groq.com/openai/v1/chat/completions';
 const MODEL = 'llama-3.3-70b-versatile';
 
